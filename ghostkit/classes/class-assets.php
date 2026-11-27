@@ -386,8 +386,8 @@ class GhostKit_Assets {
 
 		// Jarallax.
 		if ( apply_filters( 'gkt_enqueue_plugin_jarallax', true ) ) {
-			self::register_script( 'jarallax', 'assets/vendor/jarallax/dist/jarallax.min', array(), '3.1.0' );
-			self::register_script( 'jarallax-video', 'assets/vendor/jarallax/dist/jarallax-video.min', array( 'jarallax' ), '3.1.0' );
+			self::register_script( 'jarallax', 'assets/vendor/jarallax/dist/jarallax.min', array(), '3.2.0' );
+			self::register_script( 'jarallax-video', 'assets/vendor/jarallax/dist/jarallax-video.min', array( 'jarallax' ), '3.2.0' );
 		}
 
 		// Swiper.
@@ -476,6 +476,7 @@ class GhostKit_Assets {
 		$global_data = array(
 			'version'                     => GHOSTKIT_VERSION,
 			'pro'                         => false,
+			'supportsBlockTypeTemplate'   => version_compare( strtok( get_bloginfo( 'version' ), '-' ), '7.2', '>=' ),
 
 			'themeName'                   => $theme_data->get( 'Name' ),
 			'settings'                    => get_option( 'ghostkit_settings', array() ),

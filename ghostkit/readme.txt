@@ -6,7 +6,7 @@
 * Requires at least: 6.6
 * Tested up to: 7.2
 * Requires PHP: 8.3
-* Stable tag: 3.9.1
+* Stable tag: 3.9.2
 * License: GPLv2 or later
 * License URI: <http://www.gnu.org/licenses/gpl-2.0.html>
 
@@ -120,6 +120,24 @@ Download the plugin, upload the folder to `wp-content/plugins` over FTP, and act
 
 Every core WordPress block and every Ghost Kit block. That covers Paragraph, Heading, Image, Cover, Group, Columns, Buttons, Query Loop and the rest of the core set. A block from another plugin joins in once it declares `supports.ghostkit` in its `block.json`.
 
+### Can I turn the Ghost Kit extensions off for a block? ###
+
+Yes, with a filter in your theme or plugin. Set `supports.ghostkit` to `false` to remove every extension from a block, or set one extension to `false` to remove only that one. The extension keys are `effects`, `position`, `spacings`, `frame`, `transform`, `customCSS`, `display` and `attributes`.
+
+```
+add_filter( 'register_block_type_args', function ( $args, $name ) {
+    if ( 'core/paragraph' === $name ) {
+        $args['supports']['ghostkit'] = false;
+    }
+    if ( 'core/image' === $name ) {
+        $args['supports']['ghostkit'] = array( 'spacings' => false );
+    }
+    return $args;
+}, 10, 2 );
+```
+
+Clear the settings on existing blocks before you turn an extension off, because its panel is gone afterwards and styles saved earlier still print.
+
 ### Do I need a page builder? ###
 
 No. Ghost Kit works inside the standard block editor and the Site Editor. Pages you have already built stay as they are, and the Effects panel appears on the blocks that are on them.
@@ -162,6 +180,18 @@ Yes, and it carries WPML compatibility for block content.
 6. Transform: translate, scale and rotate a block, in 2D or 3D
 
 ## Changelog ##
+
+= 3.9.2 - Nov 26, 2026 =
+
+* fixed reveal effects delaying Largest Contentful Paint for blocks visible when the page opens
+* fixed the Templates panel failing to load when the remote library is unreachable and no templates are cached
+* fixed extension icons missing when custom breakpoints serve the editor stylesheet from the uploads folder
+* fixed the WordPress 7.2 warning when inserting a Buttons block, which still creates and selects its first button
+* fixed a grid background image omitting alt text when the Media Library has none
+* fixed WPML translations for block text, image descriptions and links, including the default Table of Contents title
+* fixed a block that sets supports.ghostkit to false still getting the default extension panels
+* added a Number format option to Number Box, so a number typed with separators counts in full and keeps those separators
+* updated Jarallax to 3.2.0 for parallax backgrounds
 
 = 3.9.1 - Nov 23, 2026 =
 
