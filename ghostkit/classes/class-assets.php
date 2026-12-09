@@ -39,6 +39,20 @@ class GhostKit_Assets {
 	private static $already_added_styles = array();
 
 	/**
+	 * Registered block styles moved to render time on classic pages.
+	 *
+	 * @var string[]
+	 */
+	private $deferred_block_styles = array();
+
+	/**
+	 * Marker for late Ghost Kit styles in the template's head.
+	 *
+	 * @var string
+	 */
+	private $late_style_marker = '';
+
+	/**
 	 * List with assets to skip from Autoptimize when CSS generated.
 	 *
 	 * @var array
@@ -53,6 +67,9 @@ class GhostKit_Assets {
 	 */
 	public function __construct() {
 		add_action( 'init', array( $this, 'register_scripts' ) );
+		add_action( 'enqueue_block_assets', array( $this, 'defer_classic_block_styles' ), 9 );
+		add_filter( 'template_include', array( $this, 'buffer_classic_template' ), PHP_INT_MAX );
+		add_filter( 'block_editor_settings_all', array( $this, 'reuse_post_editor_catalogs' ), 10, 2 );
 		add_filter( 'render_block', array( $this, 'render_block_enqueue_assets' ), 9, 2 );
 		add_action( 'plugins_loaded', array( $this, 'enqueue_scripts_action' ), 11 );
 		add_action( 'ghostkit_parse_blocks', array( $this, 'maybe_enqueue_blocks_assets' ), 11, 2 );
@@ -63,6 +80,123 @@ class GhostKit_Assets {
 		// enqueue runtime.
 		add_action( 'enqueue_block_editor_assets', 'GhostKit_Assets::enqueue_runtime', 11 );
 		add_action( 'wp_enqueue_scripts', 'GhostKit_Assets::enqueue_runtime', 8 );
+	}
+
+	/**
+	 * Keep Ghost Kit styles out of the classic frontend's eager block style pass.
+	 */
+	public function defer_classic_block_styles() {
+		if ( ! $this->uses_eager_classic_block_styles() ) {
+			return;
+		}
+
+		foreach ( WP_Block_Type_Registry::get_instance()->get_all_registered() as $name => $block_type ) {
+			if ( ! str_starts_with( $name, 'ghostkit/' ) || empty( $block_type->style_handles ) ) {
+				continue;
+			}
+
+			$this->deferred_block_styles = array_merge( $this->deferred_block_styles, $block_type->style_handles );
+
+			// Core eagerly queues style_handles, and queues view_style_handles only when the block renders.
+			$block_type->view_style_handles = array_values( array_unique( array_merge( $block_type->style_handles, (array) $block_type->view_style_handles ) ) );
+			$block_type->style_handles      = array();
+		}
+	}
+
+	/**
+	 * Check whether core eagerly enqueues block styles in the current frontend.
+	 *
+	 * @return bool
+	 */
+	private function uses_eager_classic_block_styles() {
+		if ( is_admin() || wp_is_block_theme() || is_customize_preview() ) {
+			return false;
+		}
+
+		return function_exists( 'wp_should_load_block_assets_on_demand' )
+			? ! wp_should_load_block_assets_on_demand()
+			: ! wp_should_load_separate_core_block_assets();
+	}
+
+	/**
+	 * Buffer the template before a theme starts capturing any of its own markup.
+	 *
+	 * @param string $template Template path.
+	 * @return string
+	 */
+	public function buffer_classic_template( $template ) {
+		if ( ! $template || is_embed() || ! $this->uses_eager_classic_block_styles() ) {
+			return $template;
+		}
+
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Honor WordPress's template buffering opt-out.
+		if ( apply_filters( 'wp_should_output_buffer_template_for_enhancement', true ) ) {
+			$this->hoist_late_block_styles();
+		}
+
+		return $template;
+	}
+
+	/**
+	 * Reuse the editor's serialized catalogs in the post editor canvas.
+	 *
+	 * @param array                   $settings Block editor settings.
+	 * @param WP_Block_Editor_Context $context Block editor context.
+	 * @return array Block editor settings.
+	 */
+	public function reuse_post_editor_catalogs( $settings, $context ) {
+		$scripts = $settings['__unstableResolvedAssets']['scripts'] ?? false;
+
+		if ( 'core/edit-post' !== $context->name || ! is_string( $scripts ) || wp_script_is( 'ghostkit-helper', 'done' ) ) {
+			return $settings;
+		}
+
+		$data   = wp_scripts()->get_data( 'ghostkit-helper', 'data' );
+		$prefix = 'var ghostkitVariables = ';
+
+		if ( ! is_string( $data ) || ! str_starts_with( $data, $prefix ) || ! str_ends_with( $data, ';' ) || 1 !== substr_count( $scripts, $data ) ) {
+			return $settings;
+		}
+
+		$catalogs = json_decode( substr( $data, strlen( $prefix ), -1 ) );
+
+		if ( ! is_object( $catalogs ) || ! property_exists( $catalogs, 'fonts' ) || ! property_exists( $catalogs, 'shapes' ) ) {
+			return $settings;
+		}
+
+		$catalogs->fonts  = array();
+		$catalogs->shapes = array();
+
+		$reduced = wp_json_encode( $catalogs, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES );
+
+		if ( false === $reduced || ! wp_add_inline_script(
+			'ghostkit-helper',
+			'window.ghostkitEditorCatalogs = JSON.stringify({fonts: ghostkitVariables.fonts, shapes: ghostkitVariables.shapes});',
+			'before'
+		) ) {
+			return $settings;
+		}
+
+		wp_enqueue_script( 'ghostkit-helper' );
+
+		$copy = <<<'JS'
+(function () {
+	var snapshot = window.parent.ghostkitEditorCatalogs;
+	if (typeof snapshot === 'string') {
+		var catalogs = JSON.parse(snapshot);
+		ghostkitVariables.fonts = catalogs.fonts;
+		ghostkitVariables.shapes = catalogs.shapes;
+	}
+})();
+JS;
+
+		$settings['__unstableResolvedAssets']['scripts'] = str_replace(
+			$data,
+			$prefix . $reduced . ";\n" . $copy,
+			$scripts
+		);
+
+		return $settings;
 	}
 
 	/**
@@ -374,7 +508,7 @@ class GhostKit_Assets {
 
 		// Motion.
 		if ( apply_filters( 'gkt_enqueue_plugin_motion', true ) ) {
-			self::register_script( 'motion', 'assets/vendor/motion/dist/motion.min', array(), '14.5.0' );
+			self::register_script( 'motion', 'assets/vendor/motion/dist/motion.min', array(), '14.14.0' );
 
 			$js_deps[] = 'motion';
 		}
@@ -407,7 +541,7 @@ class GhostKit_Assets {
 
 		// Luxon.
 		if ( apply_filters( 'gkt_enqueue_plugin_luxon', true ) ) {
-			self::register_script( 'luxon', 'assets/vendor/luxon/build/global/luxon.min', array(), '3.3.0' );
+			self::register_script( 'luxon', 'assets/vendor/luxon/build/global/luxon.min', array(), '3.7.2' );
 		}
 
 		// Lottie Player.
@@ -477,6 +611,7 @@ class GhostKit_Assets {
 			'version'                     => GHOSTKIT_VERSION,
 			'pro'                         => false,
 			'supportsBlockTypeTemplate'   => version_compare( strtok( get_bloginfo( 'version' ), '-' ), '7.2', '>=' ),
+			'supportsNativeTabsHashLinks' => version_compare( get_bloginfo( 'version' ), '7.2-RC3', '>=' ),
 
 			'themeName'                   => $theme_data->get( 'Name' ),
 			'settings'                    => get_option( 'ghostkit_settings', array() ),
@@ -496,11 +631,11 @@ class GhostKit_Assets {
 			'googleReCaptchaAPISecretKey' => is_admin() ? $recaptcha_secret_key : '',
 			'sidebars'                    => $sidebars,
 			'icons'                       => is_admin() ? GhostKit_Icons_List::get_packs() : array(),
+			'namedIcons'                  => is_admin() ? GhostKit_Icons_List::get_named_icons() : array(),
 			'shapes'                      => is_admin() ? apply_filters( 'gkt_shapes_list', array() ) : array(),
 			'fonts'                       => is_admin() ? apply_filters( 'gkt_fonts_list', array() ) : array(),
 			'customTypographyList'        => is_admin() ? apply_filters( 'gkt_custom_typography', array() ) : array(),
 			'admin_url'                   => admin_url(),
-			'admin_templates_url'         => admin_url( 'edit.php?post_type=ghostkit_template' ),
 		);
 
 		$global_data = apply_filters( 'gkt_global_data', $global_data );
@@ -667,6 +802,68 @@ class GhostKit_Assets {
 	public function wp_enqueue_head_assets() {
 		self::enqueue_stored_assets( 'style' );
 		self::enqueue_stored_assets( 'script' );
+
+		if ( $this->late_style_marker ) {
+			wp_register_style( 'ghostkit-block-styles-placeholder', false );
+			wp_add_inline_style( 'ghostkit-block-styles-placeholder', '/*' . $this->late_style_marker . '*/' );
+			wp_enqueue_style( 'ghostkit-block-styles-placeholder' );
+			$this->late_style_marker = '';
+		}
+	}
+
+	/**
+	 * Preserve the theme cascade on classic requests without core style hoisting.
+	 */
+	private function hoist_late_block_styles() {
+		$marker = wp_unique_id( 'ghostkit-block-styles-' );
+		$head   = '~<style\b[^>]*>\s*/\*' . $marker . '\*/\s*(?:/\*# sourceURL=[^*]*\*/\s*)?</style>~';
+		$start  = '<!--' . $marker . '-->';
+		$end    = '<!--/' . $marker . '-->';
+		$footer = array();
+
+		$this->late_style_marker = $marker;
+
+		ob_start(
+			static function ( $html ) use ( $head, $start, $end, &$footer ) {
+				if ( preg_match( $head, $html, $matches ) ) {
+					$head_styles = '';
+
+					foreach ( $footer as $marked_styles => $styles ) {
+						if ( str_contains( $html, $marked_styles ) ) {
+							$head_styles .= $styles;
+							$html         = str_replace( $marked_styles, '', $html );
+						}
+					}
+
+					return str_replace( $matches[0], $head_styles, $html );
+				}
+
+				// Keep the CSS in the footer when the head has already been flushed.
+				return str_replace( array( $start, $end ), '', $html );
+			}
+		);
+
+		$capture = function () use ( $start, $end, &$footer ) {
+			$registry = wp_styles();
+			$pending  = array_diff( array_intersect( $registry->queue, $this->deferred_block_styles ), $registry->done );
+
+			if ( ! $pending ) {
+				return;
+			}
+
+			ob_start();
+			$registry->do_items( $pending );
+			$styles = ob_get_clean();
+
+			if ( $styles ) {
+				$marked_styles            = $start . $styles . $end;
+				$footer[ $marked_styles ] = $styles;
+				echo $marked_styles;
+			}
+		};
+
+		add_action( 'wp_print_footer_scripts', $capture, 9 );
+		add_action( 'wp_footer', $capture, PHP_INT_MAX );
 	}
 
 	/**

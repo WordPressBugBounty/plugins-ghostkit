@@ -72,9 +72,10 @@ function isExist(value) {
  *
  * @param {Object} typographyData - Typography Data.
  * @param {Array}  currentFonts   - Previous Array With Current Fonts.
+ * @param {Object} overrides      - Per-post typography assignments.
  * @return {Array} currentFonts - Next Array With Current Fonts.
  */
-function getCurrentFonts(typographyData, currentFonts) {
+function getCurrentFonts(typographyData, currentFonts, overrides) {
 	if (typographyData !== false) {
 		if (isExist(typographyData.ghostkit_typography)) {
 			Object.keys(typographyData.ghostkit_typography).forEach(
@@ -84,6 +85,14 @@ function getCurrentFonts(typographyData, currentFonts) {
 							typographyData.ghostkit_typography[typography];
 						const { fontFamilyCategory } =
 							typographyData.ghostkit_typography[typography];
+						const override = overrides?.[typography];
+						if (
+							fontFamilyCategory === 'google-fonts' &&
+							override?.fontFamilyCategory === 'font-library' &&
+							isExist(override.fontFamily)
+						) {
+							return;
+						}
 						let { fontWeight } =
 							typographyData.ghostkit_typography[typography];
 						const fontWeights = [];
@@ -140,7 +149,8 @@ function printFonts(typographyData) {
 	let currentFonts = [];
 	currentFonts = getCurrentFonts(
 		typographyData.customTypography,
-		currentFonts
+		currentFonts,
+		typographyData.meta?.ghostkit_typography
 	);
 	currentFonts = getCurrentFonts(typographyData.meta, currentFonts);
 
@@ -286,6 +296,7 @@ function getCurrentTypography(typographyData, typographyPrepeareStyles) {
 				) {
 					Object.keys(conformityAttributes).forEach((propertyKey) => {
 						if (
+							propertyKey !== 'font-family-category' &&
 							isExist(
 								typographyData.ghostkit_typography[key][
 									conformityAttributes[propertyKey]
@@ -301,6 +312,13 @@ function getCurrentTypography(typographyData, typographyPrepeareStyles) {
 								typographyData.ghostkit_typography[key][
 									conformityAttributes[propertyKey]
 								];
+							if (propertyKey === 'font-family') {
+								typographyPrepeareStyles[key][
+									'style-properties'
+								]['font-family-category'] =
+									typographyData.ghostkit_typography[key]
+										.fontFamilyCategory ?? '';
+							}
 						}
 					});
 				}
@@ -402,6 +420,26 @@ function printStyles(typographyData) {
 											typographyStyles +=
 												'font-style: normal;';
 										}
+									}
+									const properties =
+										typographyPrepeareStyles[key][
+											'style-properties'
+										];
+									if (
+										propertyKey === 'font-family' &&
+										properties['font-family-category'] ===
+											'font-library'
+									) {
+										const slug = properties[propertyKey];
+										if (
+											typeof slug === 'string' &&
+											!/[^A-Za-z0-9_\u0080-\u{10ffff}-]/u.test(
+												slug
+											)
+										) {
+											typographyStyles += `font-family: var(--wp--preset--font-family--${slug}, sans-serif);`;
+										}
+										return;
 									}
 									typographyStyles = `${
 										typographyStyles + propertyKey

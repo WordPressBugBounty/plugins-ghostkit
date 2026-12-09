@@ -17,10 +17,9 @@
 		'wp-i18n',
 		'wp-keycodes',
 		'wp-notices',
-		'wp-plugins',
 		'wp-preferences',
 		'wp-rich-text',
 		'wp-token-list'
 	),
-	'version' => '9d649f0abdb35caa557f'
+	'version' => '005165d78fb7f63bdac8'
 );

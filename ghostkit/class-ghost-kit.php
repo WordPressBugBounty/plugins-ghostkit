@@ -2,7 +2,7 @@
 /**
  * Plugin Name:  Ghost Kit
  * Description:  Animate WordPress blocks with reveal, scroll, mouse and loop effects.
- * Version:      3.9.2
+ * Version:      4.0.0
  * Plugin URI:   https://www.ghostkit.io/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=byline
  * Author:       Ghost Kit Team
  * Author URI:   https://www.ghostkit.io/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=byline
@@ -53,7 +53,7 @@ if (
 unset( $gkt_active_plugins );
 
 if ( ! defined( 'GHOSTKIT_VERSION' ) ) {
-	define( 'GHOSTKIT_VERSION', '3.9.2' );
+	define( 'GHOSTKIT_VERSION', '4.0.0' );
 }
 
 if ( ! class_exists( 'GhostKit' ) ) :
@@ -150,7 +150,7 @@ if ( ! class_exists( 'GhostKit' ) ) :
 			require_once $this->plugin_path . 'classes/class-shapes.php';
 			require_once $this->plugin_path . 'classes/class-typography.php';
 			require_once $this->plugin_path . 'classes/class-fonts.php';
-			require_once $this->plugin_path . 'classes/class-templates.php';
+			require_once $this->plugin_path . 'classes/class-patterns.php';
 			require_once $this->plugin_path . 'classes/class-breakpoints.php';
 			require_once $this->plugin_path . 'classes/class-ask-review.php';
 			require_once $this->plugin_path . 'classes/class-deactivate-duplicate-plugin.php';
@@ -182,6 +182,7 @@ if ( ! class_exists( 'GhostKit' ) ) :
 
 			add_action( 'wp_enqueue_scripts', array( $this, 'js_translation' ), 11 );
 			add_action( 'enqueue_block_editor_assets', array( $this, 'js_translation_editor' ) );
+			add_filter( 'block_editor_settings_all', array( $this, 'localize_core_icons' ), PHP_INT_MAX );
 
 			// add Ghost Kit blocks category.
 			add_filter( 'block_categories_all', array( $this, 'block_categories_all' ), 9999 );
@@ -331,6 +332,36 @@ if ( ! class_exists( 'GhostKit' ) ) :
 					array( 'ghostkit-editor' )
 				);
 			}
+		}
+
+		/**
+		 * Share the registry used by available native Icon blocks.
+		 *
+		 * @param array $settings Block editor settings.
+		 * @return array Block editor settings.
+		 */
+		public function localize_core_icons( $settings ) {
+			$allowed = $settings['allowedBlockTypes'] ?? true;
+
+			if (
+				! class_exists( 'WP_Icons_Registry' ) ||
+				! WP_Block_Type_Registry::get_instance()->is_registered( 'core/icon' ) ||
+				( true !== $allowed && ! in_array( 'core/icon', (array) $allowed, true ) )
+			) {
+				return $settings;
+			}
+
+			// A turned-off pack can be registered for published icons, but is not offered for new ones.
+			$pattern    = GhostKit_Icons_List::is_pack_offered() ? '/^(core|ghostkit)\//' : '/^core\//';
+			$core_icons = array();
+			foreach ( WP_Icons_Registry::get_instance()->get_registered_icons() as $icon ) {
+				if ( preg_match( $pattern, $icon['name'] ) && ! empty( $icon['content'] ) ) {
+					$core_icons[ $icon['name'] ] = $icon['content'];
+				}
+			}
+			wp_localize_script( 'ghostkit-helper', 'ghostkitCoreIcons', $core_icons );
+
+			return $settings;
 		}
 
 		/**

@@ -6,7 +6,7 @@
 * Requires at least: 6.6
 * Tested up to: 7.2
 * Requires PHP: 8.3
-* Stable tag: 3.9.2
+* Stable tag: 4.0.0
 * License: GPLv2 or later
 * License URI: <http://www.gnu.org/licenses/gpl-2.0.html>
 
@@ -73,12 +73,16 @@ Per page or site wide, edited in the admin with syntax highlighting.
 Ghost Kit also ships blocks for the things core still leaves out. Every one of them carries the Effects panel.
 
 * [Advanced Columns](https://www.ghostkit.io/docs/blocks/advanced-columns/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), a twelve column responsive grid with visual size and order controls
-* [Accordion](https://www.ghostkit.io/docs/blocks/accordion/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Tabs](https://www.ghostkit.io/docs/blocks/tabs/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Toggle Content](https://www.ghostkit.io/docs/blocks/toggle-content/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks)
-* [Alert](https://www.ghostkit.io/docs/blocks/alert/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Icon](https://www.ghostkit.io/docs/blocks/icon/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Number Box](https://www.ghostkit.io/docs/blocks/number-box/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Progress](https://www.ghostkit.io/docs/blocks/progress/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Countdown](https://www.ghostkit.io/docs/blocks/countdown/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks)
+* [Accordion](https://www.ghostkit.io/docs/blocks/accordion/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks) (use the WordPress Accordion block for new content on WordPress 6.9 and later), [Tabs](https://www.ghostkit.io/docs/blocks/tabs/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Toggle Content](https://www.ghostkit.io/docs/blocks/toggle-content/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks)
+* [Alert](https://www.ghostkit.io/docs/blocks/alert/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Icon Box](https://www.ghostkit.io/docs/blocks/icon-box/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Number Box](https://www.ghostkit.io/docs/blocks/number-box/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Progress](https://www.ghostkit.io/docs/blocks/progress/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Countdown](https://www.ghostkit.io/docs/blocks/countdown/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks)
 * [Button](https://www.ghostkit.io/docs/blocks/button/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Circle Button](https://www.ghostkit.io/docs/blocks/circle-button/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Divider](https://www.ghostkit.io/docs/blocks/divider/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Shape Divider](https://www.ghostkit.io/docs/blocks/shape-divider/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks)
 * [Video](https://www.ghostkit.io/docs/blocks/video/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [GIF](https://www.ghostkit.io/docs/blocks/gif/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Image Compare](https://www.ghostkit.io/docs/blocks/image-compare/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Image Scroller](https://www.ghostkit.io/docs/blocks/image-scroller/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Magnifying Image](https://www.ghostkit.io/docs/blocks/magnifying-image/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Carousel](https://www.ghostkit.io/docs/blocks/carousel/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Marquee](https://www.ghostkit.io/docs/blocks/marquee/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks)
 * [Contact Form](https://www.ghostkit.io/docs/blocks/form/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Google Maps](https://www.ghostkit.io/docs/blocks/google-maps/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Pricing Table](https://www.ghostkit.io/docs/blocks/pricing-table/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Testimonial](https://www.ghostkit.io/docs/blocks/testimonial/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Table of Contents](https://www.ghostkit.io/docs/blocks/table-of-contents/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks)
 * [Code Highlight](https://www.ghostkit.io/docs/blocks/code/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [GitHub Gist](https://www.ghostkit.io/docs/blocks/github-gist/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Changelog](https://www.ghostkit.io/docs/blocks/changelog/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks), [Interactive Links](https://www.ghostkit.io/docs/blocks/interactive-links/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=blocks)
+
+Existing Ghost Kit accordions remain editable. Use the block toolbar to transform a compatible accordion to the WordPress Accordion block. Accordions with settings the WordPress block cannot reproduce stay in Ghost Kit.
+
+Use the WordPress Tabs block for new content on WordPress 7.1 and later. Existing Ghost Kit tabs remain editable. On WordPress 7.2 and later, use the block toolbar to transform compatible Ghost Kit tabs to WordPress Tabs, keeping their content and tab links.
 
 ### ✍️ Content formatting ###
 
@@ -115,6 +119,10 @@ In the WordPress dashboard go to Plugins, click Add New, and search for Ghost Ki
 Download the plugin, upload the folder to `wp-content/plugins` over FTP, and activate it from the Plugins screen. The WordPress documentation has [the longer version](https://wordpress.org/documentation/article/manage-plugins/#manual-plugin-installation-1).
 
 ## Frequently Asked Questions ##
+
+### Where did Ghost Kit Templates go? ###
+
+Ghost Kit 4.0 replaces Templates with WordPress Patterns. Local templates are copied into My Patterns as unsynced patterns, and templates from the active theme appear in the pattern inserter. The Ghost Kit remote template library is no longer available. Blocks you already inserted from the library stay in your posts and pages.
 
 ### Which blocks can I animate? ###
 
@@ -180,6 +188,22 @@ Yes, and it carries WPML compatibility for block content.
 6. Transform: translate, scale and rotate a block, in 2D or 3D
 
 ## Changelog ##
+
+= 4.0.0 - Dec 9, 2026 =
+
+* removed Ghost Kit Templates in favor of WordPress Patterns. Your saved templates are copied into My Patterns as unsynced patterns, templates from your theme appear in the pattern inserter, and the remote template library is no longer available. Content already on your pages stays as it is
+* deprecated the Accordion block when the WordPress Accordion block is available (WordPress 6.9 and later) and added a Transform option to convert compatible accordions to it
+* deprecated Ghost Kit Tabs when WordPress Tabs are available and added a toolbar action to convert compatible tabs on WordPress 7.2 and later
+* deprecated the standalone Icon block when the WordPress Icon block is available and added a Transform option to convert an icon WordPress can draw the same way
+* added fonts from the WordPress Font Library to the typography font picker
+* changed Ghost Kit blocks to use icons from the WordPress icon library. The icon picker lists the WordPress icons next to the Ghost Kit and FontAwesome ones, and the Ghost Kit icons are also available in the WordPress Icon block
+* changed classic themes to load the styles of Ghost Kit blocks only on pages that use them
+* improved post editor loading by sending the font and shape lists once
+* updated Swiper to 14.5.0, Motion to 14.14.0 and Luxon to 3.7.2 for carousels, effects and countdowns
+* fixed a stored XSS vulnerability in the editor icon preview
+* **Pro:**
+* changed Pro settings to need an active license: without one, Pro settings become read-only in the editor after 14 days. Published pages keep working. Activate your key in Ghost Kit > Updates
+* changed new font uploads to go to the WordPress Font Library on WordPress 7.0 and later. Fonts you already uploaded keep working
 
 = 3.9.2 - Nov 26, 2026 =
 
@@ -488,272 +512,10 @@ ghostkit: {
 * changed ProNote component in Reveal effect to collapsed version to not overwhelm effect settings panel
 * changed Spring transition defaults
 
-= 3.1.0 - Nov 12, 2023 =
-
-> Deprecated changes:
-
-* completely reworked block extensions. If you used extensions for your custom blocks, using custom JS, you will need to change it, as an API changed.
-* deprecated Templates extension and will be hidden if there are no custom templates available. It is recommended to use Patterns feature instead
-
-Changes:
-
-* added Effects extension
-  * Reveal effects
-  * Loop, Scroll, Mouse Press, Mouse Hover, Mouse Move effects (for Pro users)
-* added Custom CSS extension:
-  * Opacity
-  * Overflow
-  * Clip Path
-  * Cursor
-  * User Select
-  * Transition (for Pro users)
-  * Custom styles
-* added Transform extension (for Pro users)
-* added Custom Attributes extension (for Pro users)
-  * possibility to add custom HTML attributes, something like `data-speed="5"`
-* added more Position extension tools:
-  * Width and Height
-  * Min/Max Width and Height
-* added possibility to copy and paste extensions to blocks
-* added Icon block
-* added Fade Edges option to Carousel block
-* added Radio style to Tabs block
-* added Responsive toggle to editor toolbar with all available Ghost Kit Breakpoints
-* added Responsive toggle to block controls
-* improved Icon Picker UI
-* improved Video block settings
-* updated FontAwesome icons and Google Fonts
-* changed old attributes to new `ghostkit`
-  * ghostkitId → ghostkit.id
-  * ghostkitStyles → ghostkit.styles
-  * ghostkitClassname → removed
-* changed Shape Divider block to flex
-* fixed Image Compare on touch screens
-* fixed Tabs block active tab in editor
-* fixed usage of custom db prefix to get saved typography settings
-
-= 3.0.2 - Sep 28, 2023 =
-
-* fixed form with recaptcha JS submit error
-* fixed Typography Select control dropdown position when placed inside Modal
-* fixed custom styles background processing error
-
-= 3.0.1 - Sep 27, 2023 =
-
-* fixed rare error on some operating systems, which does not contain the GLOB_BRACE constant
-
-= 3.0.0 - Sep 26, 2023 =
-
-> There are a lot of changes in v3, before updating it on production, we recommend test it in staging site first. Look at some of the breaking changes:
-
-* removed jQuery usage completely:
-  * added simple fallbacks where possible
-  * added instance to the `prepared.googleMaps` event
-  * remove events `afterInit`, `beforeInit.blocks`, `afterInit.blocks`
-  * new JS events documented here - <https://www.ghostkit.io/docs/developers/js-events/>
-* remove main GhostKit class from JS
-* removed Variants feature, use native Gutenberg Styles instead. This feature was introduced in first versions of Ghost Kit, but Gutenberg added their Styles feature, which is widely used now and our Variants no longer needed
-* removed custom bottom margin from all Ghost Kit blocks in FSE themes only (this change may impact your existing sites)
-* removed Parsley library, use native Form validation instead. Less size, better performance
-* there are a lot of plans for Ghost Kit v3 future updates (and new site coming soon). It will be huge 😎
-
-Changes:
-
-* register all blocks in PHP using `register_block_type_from_metadata`
-* added Position extension - it allows creating fixed or absolute blocks with custom offsets
-* added Lottie block
-* added Motion One script for animations. Great performance and native WAAPI support. We will use it for all future advanced blocks and extensions
-  * changed jQuery animations to Motion One
-  * remove ScrollReveal script, use Motion One instead
-* added support for Fonts in FSE themes. You can now select the specific font to load it in editor Typography settings and on frontend
-* added Lorem Ipsum format-command. Just type in editor `lorem15` and press `space` and it will generate a lorem ipsum text instantly
-* added reCaptcha score check for Form block
-* added filters for parse blocks and fallback custom styles render
-* added Honeypot protection to Form block
-* added column settings for paragraph
-* added option to change the Title tag in the Accordion block
-* added support for `layout-flow` inside InnerBlocks
-* added support for adding different blocks inside Changelog block
-* added Hover trigger for Tabs block
-* added vertical orientation, hover trigger, and labels to Image Compare block
-* added Fade Edges option to Carousel block
-* improved inserter in blocks with InnerBlocks
-* improved Form radio and checkbox editor ui
-* improved Form block alert colors
-* improved Color Picker component to use native UI
-* moved some extensions to Styles tab in inspector control
-* moved Templates menu item under Ghost Kit menu
-* fixed Typography font weights output
-* fixed custom styles render in Astra, Blocksy, and Page Builder Framework themes
-* fixed Pricing block not displaying items when block inserted in the editor
-* fixed Tabs block click on tab in editor
-* fixed conflict with dynamically generated styles with custom breakpoints and cached CSS
-* fixed Progress bar width calculation in editor
-* fixed styled lists reversed and start attributes rendering in editor
-* fixed infinite loop of Widgetized Area block if sidebar nested himself
-* changed Form gap to CSS `gap`
-* changed Form default input sizes for better support of standard themes
-* changed category of all Ghost Kit blocks. Moved Ghost Kit block category to the top of the blocks list
-* changed block icons and color
-* renamed Grid → Advanced Columns
-* removed sessions usage from Form block
-* removed grid column helpful buttons to select column or grid block. You can use blocks list view to select complex inner blocks <https://learn.wordpress.org/tutorial/how-to-use-the-list-view/>
-* removed fallbacks for old versions:
-  * remove old icons fallback script, which converted span icons to svg
-  * remove fallback for custom styles render from data attribute
-  * remove InnerBlocks fallback for frontend of blocks: Button, Grid, Pricing Table
-* removed Reusable Blocks item from Admin Menu since WP v6.3
-* deprecated Highlight text format, use core Highlight format instead
-* a lot of minor changes
-
-= 2.25.0 - Jan 4, 2023 =
-
-* added JS events `prepareCountersObserver` and `prepareVideoObserver`
-* improved Carousel displaying in editor (added slides per view and gap styles)
-* improved appender CSS in some blocks which uses InnerBlocks
-* fixed "Display" extension styles in editor
-* fixed TOC conflict with special characters in headings
-* fixed Form block appended overflow upper blocks
-* fixed wrong variable type usage warning
-* fixed Customizer Plugin displaying in Non Block Based themes
-* disabled Color Palette Plugin from the Block Based themes (custom colors can be added in Appearance → Editor → Styles → Colors → Palette)
-* minor changes
-
-= 2.24.1 - Sep 29, 2022 =
-
-* fixed custom Gap settings save number value instead of string
-* changed Tested up to in readme
-
-= 2.24.0 - Sep 24, 2022 =
-
-* added Vertical Gap support to Grid and Buttons blocks
-* added horizontal align option for top icon/number in the Icon and Number boxes
-* added usage of IntersectionObserver for Animate on Scroll and similar features
-* added aria-label for URL picker
-* updated Swiper script to v8.4.0
-* changed Grid vertical gap from margins to CSS `row-gap`
-* changed Button gap from margins to CSS `gap`
-* changed Spacing control start from the Top input
-* changed RangeControl in all block settings to allow custom values. For example, allow specifying more than 12 columns in the grid
-* fixed Animate on Scroll hide elements even when JS is disabled in browser
-* fixed invalid date in editor Countdown block when block inserted
-* fixed Carousel block making duplicate slides even when Loop option is disabled
-* fixed Carousel block content inside duplicated slides. For example, Tabs block now working correctly inside slides and duplicated slides
-* fixed Images Compare block usage inside Carousel block
-* fixed Form block nonce field ID conflict with block ID
-* fixed Form block send error on some hosts
-* fixed easing function in the Progress block animation
-* fixed rest call permission check
-* minor changes
-
-= 2.23.2 - Jul 28, 2022 =
-
-* fixed Countdown block wrong date with UTC timezone settings
-* fixed Countdown block possible DatePicker error, when invalid date specified
-
-= 2.23.0 - Jul 27, 2022 =
-
-* ! Important - breaking change - changed `Auto` Grid Column to flex Auto width (depends on the content width). To restore previous behavior use `Grow` column size
-* added Grow size for Grid Columns
-* updated Google Fonts list
-* fixed custom styles rendering in FSE templates editor
-* fixed automatic heading anchor generation, as we needed it for Table of Contents block. Enabled standard `generateAnchors` setting in the editor by default
-* fixed Table of Contents preview in editor if some of headings does not contain anchors
-* fixed Countdown block dependency of the user's time zone. Now used timezone setting from the WordPress site
-* removed `will-change` styles usage
-
-= 2.22.3 - Feb 17, 2022 =
-
-* fixed Video block play action
-* removed blocks categories fallback used for WP < 5.5
-* minor changes
-
-= 2.22.2 - Feb 14, 2022 =
-
-* improved method to enqueue block assets and custom styles in block themes (we no more need to parse content of the posts, we can make everything inside block render)
-* improved styles for nested panels in grid background settings
-* disable Plugin Customizer settings in block themes, as Customizer no more used there
-* fixed custom styles render in block themes Site Editor
-* fixed custom styles re-rendering in editor when interacting with editor elements (better performance)
-* fixed updating custom styles attributes on editor load
-
-= 2.22.0 - Feb 7, 2022 =
-
-* !important - dropped IE support
-* added support for WordPress 5.9
-* added Animate on Scroll presets in Toolbar block settings
-* added possibility to remove link in URLPicker component (for example, in Button block)
-* added support for scrollBehavior in TOC links (used in modern themes)
-* added ToggleGroup control to use it instead of ButtonGroup (better UI)
-* disabled automatic heading anchor generation code in WordPress 5.9 and higher (as it is already generates by the Gutenberg)
-* rolled back ScrollReveal to older version, since latest one is not working properly when cleaning styles
-* fixed mail send headers
-* fixed Video block autoplay after loading when fullscreen already closed
-* a lot of minor changes
-
-= 2.21.0 - Dec 1, 2021 =
-
-* !important - removed support for deprecated blocks older than Ghost Kit v2.12. Make sure you re-saved all pages with old blocks versions.
-* added possibility to remove image in Image Compare block
-* added possibility to change Alt text in the Testimonial photo and Video poster
-* added encodes for Google Maps styles and AWB background images attributes
-* fixed usage of image tag in Video and Testimonial block (no more tag string in the attribute)
-* fixed encode/decode functions fails when no string given
-* fixed XML export problem when block styles use `--` characters
-* removed poster images from the Video block with "Icon Only" style selected
-
-= 2.20.3 - Nov 9, 2021 =
-
-* fixed crashing block with Custom CSS
-
-= 2.20.2 - Oct 25, 2021 =
-
-* added option "Pause autoplay on mouse over" to carousel block
-* fixed custom CSS compiler error
-* fixed Table of Contents block scroll to anchor JS error when using Chinese headings
-
-= 2.20.1 - Oct 17, 2021 =
-
-* fixed icon wrong escaping in the Icon List style
-
-= 2.20.0 - Oct 14, 2021 =
-
-* added escaping for SVG icons (fixes conflict with XML content import)
-* added support for WordPress's excerpt in some blocks
-* improved form reCaptcha code to work only when submit button clicked
-* changed minimum PHP to 7.2
-* fixed block assets loading when block used in new block widgets screen
-* fixed conflict with PublishPress Blocks plugin
-
-= 2.19.4 - Sep 2, 2021 =
-
-* fixed errors in new Widgets editor
-
-= 2.19.3 - Aug 31, 2021 =
-
-* added line breaks for form email texts
-* added support for WP 5.8
-* fixed rare conflict with reusable blocks while parsing
-* hidden Slides per view and Gap carousel options when selected Fade effect
-* hidden Carousel slides before JS init to prevent content jumping
-
-= 2.19.2 - May 6, 2021 =
-
-* fixed carousel block initial slides count in editor
-* fixed possible error with nested reusable blocks while parse page blocks
-
-= 2.19.1 - Apr 3, 2021 =
-
-* fixed warning a non-numeric value encountered conflict with Give plugin
-
-= 2.19.0 - Apr 1, 2021 =
-
-* added vendor prefixes to scss files (fixes unprefixed styles generated for custom breakpoints)
-* added dynamic styles for breakpoints generation in background (using CRON)
-* improved custom styles output in `<body>` - use JS to prevent w3c error
-* changed Twitter and Google Maps blocks usage of svg images as backgrounds (we need this to prevent possible errors in generated dynamic styles)
-* fixed some editor settings dropdown wrong widths
-* fixed block error when selecting Form Submit block
-* fixed dynamic styles for breakpoints generation if change plugin version
-
 Further changelog entries can be found in the [CHANGELOG.md](https://github.com/nk-crew/ghostkit/blob/master/CHANGELOG.md) file.
+
+## Upgrade Notice ##
+
+= 4.0.0 =
+
+Major release. Ghost Kit Templates move to WordPress Patterns, and the Accordion, Tabs and Icon blocks can be converted to the WordPress blocks. Back up your site before updating.

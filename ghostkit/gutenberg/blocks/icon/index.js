@@ -1,16 +1,28 @@
+import { __ } from '@wordpress/i18n';
+
 import getIcon from '../../utils/get-icon';
 import metadata from './block.json';
+import deprecated from './deprecated';
 import edit from './edit';
 import save from './save';
+import transforms, { hasNativeIcon } from './transforms';
 
 const { name } = metadata;
 
 export { metadata, name };
 
 export const settings = {
+	get description() {
+		return hasNativeIcon()
+			? __(
+					'Deprecated. Use the WordPress Icon block for new content.',
+					'ghostkit'
+				)
+			: __('Insert SVG icons', 'ghostkit');
+	},
 	icon: getIcon('block-icon', true),
 	ghostkit: {
-		previewUrl: 'https://www.ghostkit.io/docs/blocks/icon/',
+		previewUrl: 'https://www.ghostkit.io/docs/settings/icons/',
 		customStylesCallback(attributes) {
 			const {
 				justify,
@@ -42,4 +54,6 @@ export const settings = {
 	},
 	edit,
 	save,
+	deprecated,
+	transforms,
 };
